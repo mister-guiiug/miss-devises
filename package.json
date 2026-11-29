@@ -72,17 +72,18 @@
     "@copilotkit/react-core": "2.0.0-rc.68",
     "@tanstack/react-query": "^5.108.4",
     "country-flag-icons": "^1.6.20",
-    "lucide-react": "^1.83.0",
+    "lucide-react": "^1.84.0",
     "posthog-js": "^1.455.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
-    "rxjs": "^7.8.1",
+    "rxjs": "^7.8.2",
     "tailwindcss": "^4.3.5",
     "zod": "^4.6.7",
     "zustand": "^5.1.0"
   },
   "overrides": {
+    "rxjs": "$rxjs",
     "eslint-plugin-jsx-a11y": {
       "eslint": "$eslint"
     },
