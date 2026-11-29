@@ -83,6 +83,7 @@
     "zustand": "^5.1.0"
   },
   "overrides": {
+    "rxjs": "$rxjs",
     "eslint-plugin-jsx-a11y": {
       "eslint": "$eslint"
     },
