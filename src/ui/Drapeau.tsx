@@ -15,7 +15,7 @@ interface Props {
  *
  * DÉCORATIF, TOUJOURS : le code et le nom de la devise sont écrits à côté, et
  * un lecteur d'écran qui annoncerait aussi « drapeau de l'Égypte » dirait deux
- * fois la même chose. D'où `alt=""` et `aria-hidden`.
+ * fois la même chose. D'où `aria-hidden`.
  *
  * LE LISERÉ N'EST PAS UNE COQUETTERIE : sans lui, le blanc du Japon ou de la
  * Pologne se perd dans une carte blanche. Il est tiré de la couleur du texte,
@@ -54,17 +54,15 @@ export function Drapeau({ code, hauteur = 16, className }: Props) {
   }
 
   return (
-    <img
-      src={url}
-      alt=""
+    <svg
       aria-hidden="true"
       width={largeur}
       height={hauteur}
-      loading="lazy"
-      decoding="async"
       data-drapeau={paysDe(code)}
-      className={cn('shrink-0 rounded-[3px] object-cover', className)}
+      className={cn('shrink-0 overflow-hidden rounded-[3px]', className)}
       style={cadre}
-    />
+    >
+      <use href={url} width="100%" height="100%" />
+    </svg>
   );
 }

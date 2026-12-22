@@ -10,6 +10,7 @@ import {
 } from '@mister-guiiug/dev-pwa-config/vite-pwa-base';
 import { cspPlugin } from '@mister-guiiug/dev-pwa-config/vite-csp';
 import { versionPlugin } from '@mister-guiiug/dev-pwa-config/vite-version';
+import { drapeauxPlugin } from './config/drapeaux-sprite.ts';
 import { devPortOf } from '@mister-guiiug/dev-pwa-config/apps-catalog';
 
 /**
@@ -181,6 +182,7 @@ export default defineConfig(({ command }) => {
     plugins: [
       react(),
       tailwindcss(),
+      drapeauxPlugin(),
       graphesDuCopilote(),
 
       // AVANT `cspPlugin` : il pose un script inline dans le `<head>`, que la
@@ -272,6 +274,14 @@ export default defineConfig(({ command }) => {
               '**/node_modules/**/*',
               '**/version.json',
               '**/assets/copilote/**',
+              // Workbox installe fichier par fichier : ce que l'application
+              // ne lit jamais elle-même n'a rien à y faire. Les captures et
+              // les icônes ne servent qu'au système, à l'installation, donc
+              // en ligne (celles du manifeste restent précachées, le greffon
+              // les ajoute) ; `404.html` n'est servi que par le réseau.
+              '**/screenshots/**',
+              '**/icons/**',
+              '**/404.html',
             ],
           },
           // Les photos déjà vues restent hors ligne. La règle d'images du

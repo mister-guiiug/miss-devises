@@ -61,11 +61,19 @@ et garde une copie de côté avant toute migration.
 ## R4. Les drapeaux
 
 **Décision** : les drapeaux 3 : 2 de `country-flag-icons` (MIT), simplifiés,
-lisibles à 24 px. Chaque fichier utilisé est émis par Vite en fichier à part
-(`?url&no-inline` : sans cette option, Vite inlinerait ces fichiers de moins de
-4 ko en base64 dans le JavaScript), précaché par le service worker, affiché par
-un `<img alt="">` : décoratif, puisque le code et le nom de la devise sont
-écrits à côté. Un liseré le détache du fond (Japon, Pologne).
+lisibles à 24 px. Ceux qui servent sont réunis au build dans un seul fichier SVG,
+un symbole par pays (`config/drapeaux-sprite.ts`), précaché par le service
+worker et affiché par `<use>` : décoratif, puisque le code et le nom de la
+devise sont écrits à côté. Un liseré le détache du fond (Japon, Pologne).
+
+**Révisé le 22/12/2026.** Chaque drapeau était d'abord un fichier à part. Or
+Workbox installe son précache un fichier après l'autre : mesuré en production,
+le service worker mettait 26 s à s'installer (204 fichiers, dont 170 drapeaux,
+pour 0,6 Mo), et qui partait avant n'avait pas l'application hors ligne. Le
+sprite avait été écarté parce qu'il aurait fallu renommer les identifiants
+internes des drapeaux : vérification faite, aucun des 170 n'en a. Le build
+échoue si l'un d'eux en gagne un. Rendu comparé pixel par pixel à l'ancien :
+aucun écart.
 
 La devise donne le pays par ses deux premières lettres (ISO 4217 les prend à
 ISO 3166), avec trois règles :
@@ -91,8 +99,8 @@ liste les couvre toutes, et ne livre rien de plus.
   pays, 352 ko gzip ;
 - les drapeaux en chaînes SVG dans le JavaScript : 27 ko gzip, plus que toute
   la marge du budget (23 ko) ;
-- un sprite unique : il faudrait renommer les identifiants internes de chaque
-  drapeau et une étape de build de plus.
+- un fichier par drapeau : 170 téléchargements en file au précache (voir la
+  révision ci-dessus).
 
 ## R5. Les photos
 

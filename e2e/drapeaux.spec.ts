@@ -4,10 +4,10 @@ import { simulerTaux } from './taux.ts';
 /** Le drapeau d'un bouton : une image de pays, ou le signe neutre. */
 const drapeau = (bouton: Locator) => bouton.locator('[data-drapeau]');
 
-/** Une image affichée a une largeur naturelle : elle a bien été chargée. */
+/** Un symbole dessiné occupe une boîte : le fichier a bien été chargé. */
 const chargee = (image: Locator) =>
   image.evaluate(
-    element => element instanceof HTMLImageElement && element.naturalWidth > 0
+    element => element instanceof SVGSVGElement && element.getBBox().width > 0
   );
 
 /** Spécification 002, récit 2 : reconnaître chaque devise à son drapeau. */
@@ -80,6 +80,20 @@ test.describe('@critical 002, récit 2 : un drapeau pour chaque devise', () => {
     // Le service worker précache les drapeaux ; il ne sert la page qu'à la
     // navigation suivante.
     await page.evaluate(() => navigator.serviceWorker.ready);
+    // Workbox installe les fichiers un par un : 204 mettaient 26 s en
+    // production (22/12/2026). Une poignée de fichiers est la garantie que
+    // l'application est vite disponible hors ligne ; un dossier d'images qui
+    // reviendrait fichier par fichier se verrait ici.
+    const precaches = await page.evaluate(async () => {
+      const noms = (await caches.keys()).filter(n => /precache/.test(n));
+      const listes = await Promise.all(
+        noms.map(async n => (await caches.open(n)).keys())
+      );
+      return listes.flat().map(r => new URL(r.url).pathname);
+    });
+    expect(precaches).toContain('/index.html');
+    expect(precaches.filter(p => p.endsWith('.svg'))).toHaveLength(2);
+    expect(precaches.length).toBeLessThan(40);
     await page.reload();
     await expect
       .poll(() => page.evaluate(() => !!navigator.serviceWorker.controller))

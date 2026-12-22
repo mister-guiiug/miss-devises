@@ -1,3 +1,5 @@
+import { PAYS, SPRITE } from 'virtual:drapeaux';
+
 /**
  * LE DRAPEAU D'UNE DEVISE (spécification 002, récit 2, recherche R4).
  *
@@ -23,30 +25,16 @@ export function paysDe(code: string): string | undefined {
 const SANS_PAYS = new Set(['ANG']);
 
 /**
- * Les drapeaux livrés, un fichier par pays : ceux des devises que les deux
- * sources publient et qu'`Intl` sait nommer, anciennes monnaies de l'euro
- * comprises (le franc, le mark : la source de marché les cote encore). Un
- * test vérifie que la liste les couvre toutes, et rien de plus.
- *
- * `?url&no-inline` : chaque drapeau reste un FICHIER, émis par Vite et
- * précaché par le service worker. Sans `no-inline`, Vite mettrait ces
- * fichiers de moins de 4 ko en base64 dans le JavaScript : 25 ko gzip, plus
- * que toute la marge du budget de poids.
+ * Les pays dont un drapeau est livré. Ils vivent dans UN fichier, un symbole
+ * par pays, émis par Vite et précaché par le service worker : la liste et sa
+ * raison sont dans `config/drapeaux-sprite.ts`.
  */
-const FICHIERS = import.meta.glob<string>(
-  '/node_modules/country-flag-icons/3x2/{AE,AF,AL,AM,AO,AR,AT,AU,AW,AZ,BA,BB,BD,BE,BG,BH,BI,BM,BN,BO,BR,BS,BT,BW,BY,BZ,CA,CD,CH,CL,CN,CO,CR,CU,CV,CY,CZ,DE,DJ,DK,DO,DZ,EE,EG,ER,ES,ET,EU,FI,FJ,FK,FR,GB,GE,GH,GI,GM,GN,GR,GT,GY,HK,HN,HR,HT,HU,ID,IE,IL,IN,IQ,IR,IS,IT,JM,JO,JP,KE,KG,KH,KM,KP,KR,KW,KY,KZ,LA,LB,LK,LR,LS,LT,LU,LV,LY,MA,MD,MG,MK,MM,MN,MO,MR,MT,MU,MV,MW,MX,MY,MZ,NA,NG,NI,NL,NO,NP,NZ,OM,PA,PE,PG,PH,PK,PL,PT,PY,QA,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SK,SL,SO,SR,SS,ST,SV,SY,SZ,TH,TJ,TM,TN,TO,TR,TT,TW,TZ,UA,UG,US,UY,UZ,VE,VN,VU,WS,YE,ZA,ZM,ZW}.svg',
-  { query: '?url&no-inline', import: 'default', eager: true }
-);
-
-const PAR_PAYS = new Map(
-  Object.entries(FICHIERS).map(([chemin, url]) => [chemin.slice(-6, -4), url])
-);
-
-/** Les pays dont un drapeau est livré. */
-export const PAYS_LIVRES: ReadonlySet<string> = new Set(PAR_PAYS.keys());
+export const PAYS_LIVRES: ReadonlySet<string> = new Set(PAYS);
 
 /** L'adresse du drapeau d'une devise, ou rien : signe neutre. */
 export function drapeauDe(code: string): string | undefined {
   const pays = paysDe(code);
-  return pays === undefined ? undefined : PAR_PAYS.get(pays);
+  return pays !== undefined && PAYS_LIVRES.has(pays)
+    ? `${SPRITE}#${pays}`
+    : undefined;
 }
