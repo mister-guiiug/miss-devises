@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
+import { drapeauxPlugin } from './config/drapeaux-sprite.ts';
 import { baseTestOptions } from '@mister-guiiug/dev-pwa-config/vitest-base';
 
 const pwaRegisterDouble = fileURLToPath(
@@ -8,7 +9,7 @@ const pwaRegisterDouble = fileURLToPath(
 );
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), drapeauxPlugin()],
   resolve: {
     alias: {
       // vite-plugin-pwa injecte ce module virtuel au dev et au build. Vitest ne
@@ -21,6 +22,8 @@ export default defineConfig({
   },
   test: {
     ...baseTestOptions,
+    // `config/` porte du code de build qui a ses tests, comme `src/`.
+    include: [...baseTestOptions.include, 'config/**/*.test.ts'],
     // Les specs Playwright vivent dans `e2e/` : Vitest ne doit pas y piocher.
     exclude: ['**/node_modules/**', '**/e2e/**'],
     // Vitest stube les feuilles : `import … from './index.css?raw'` rendrait

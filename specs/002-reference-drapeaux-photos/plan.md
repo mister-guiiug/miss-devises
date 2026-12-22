@@ -18,7 +18,7 @@ qui se lit point par point.
 | Point       | Choix                                                                                                                                          |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | Langage     | TypeScript ~6.0.3 strict                                                                                                                       |
-| Dépendances | celles de la 001 ; s'ajoute `country-flag-icons` (MIT), dont seuls les fichiers SVG des drapeaux utilisés sont émis par Vite                   |
+| Dépendances | celles de la 001 ; s'ajoute `country-flag-icons` (MIT), dont seuls les drapeaux utilisés sont émis, réunis en un fichier SVG                   |
 | Stockage    | préférences en version 2 et carnet en version 2 (`versioned-store`, migrations de la version 1) ; IndexedDB inchangée, plus un ménage          |
 | Réseau      | sources de taux inchangées ; en mode photos seulement, les vignettes de Wikimedia Commons (`img-src`)                                          |
 | Tests       | Vitest 5 + jsdom ; Playwright (`@critical`, `@a11y` avec axe) ; `pwa-doctor --strict` au build                                                 |

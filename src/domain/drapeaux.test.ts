@@ -43,9 +43,9 @@ describe('paysDe', () => {
 });
 
 describe('drapeauDe', () => {
-  it('rend le fichier du pays', () => {
-    expect(drapeauDe('EUR')).toMatch(/EU.*\.svg/);
-    expect(drapeauDe('EGP')).toMatch(/EG.*\.svg/);
+  it('rend le symbole du pays', () => {
+    expect(drapeauDe('EUR')).toMatch(/drapeaux.*\.svg#EU$/);
+    expect(drapeauDe('EGP')).toMatch(/drapeaux.*\.svg#EG$/);
   });
 
   it('ne rend rien pour une devise sans pays', () => {
