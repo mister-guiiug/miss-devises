@@ -65,8 +65,8 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@ag-ui/client": "1.0.6",
-    "@ag-ui/core": "1.0.6",
+    "@ag-ui/client": "1.0.5",
+    "@ag-ui/core": "1.0.5",
     "@anthropic-ai/sdk": "^1.23.0",
     "@copilotkit/core": "2.0.0-rc.81",
     "@copilotkit/react-core": "2.0.0-rc.81",
