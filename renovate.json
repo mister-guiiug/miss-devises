@@ -3,9 +3,14 @@
   "extends": ["github>mister-guiiug/dev-pwa-config//renovate/default.json"],
   "packageRules": [
     {
-      "description": "Le copilote : CopilotKit et AG-UI montent ensemble, dans leur propre PR. @copilotkit/core tire @ag-ui/client à une version exacte : monter AG-UI seul dans le lot mineur installe deux AG-UI (21/11/2026, lot #70).",
-      "matchPackageNames": ["/^@copilotkit[/]/", "/^@ag-ui[/]/"],
-      "groupName": "copilote (CopilotKit + AG-UI)"
+      "description": "Le copilote : les paquets CopilotKit montent ensemble, dans leur propre PR. Si la nouvelle version change son épingle de @ag-ui, reporter la même version de @ag-ui dans package.json, dans cette PR.",
+      "matchPackageNames": ["/^@copilotkit[/]/"],
+      "groupName": "copilote (CopilotKit)"
+    },
+    {
+      "description": "@ag-ui suit l'épingle exacte de @copilotkit/react-core : une autre version installe deux copies, aux types incompatibles (TS2418 au typecheck, PR #99 et #101). Il se monte à la main, avec CopilotKit.",
+      "matchPackageNames": ["/^@ag-ui[/]/"],
+      "enabled": false
     },
     {
       "description": "rxjs suit l'épingle exacte de @ag-ui/client (7.8.1 en 1.0.5) : une autre version installe deux rxjs, et les Observable de l'agent du navigateur ne sont plus ceux d'AG-UI (TS2322 au typecheck, lot #70 du 21/11/2026). Il se monte à la main, avec AG-UI.",
